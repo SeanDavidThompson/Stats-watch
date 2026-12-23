@@ -16,7 +16,8 @@
 //            A missing file, or one holding setup text instead of data, leaves that dataset empty.
 // --today    pretend today is this date (for testing)
 //
-// Prints JSON {line, stats, wellness, level, skipped} to stdout.
+// Prints JSON {line, scores, stats, wellness, level, skipped} to stdout. line is the whole
+// stats.txt: the scores line, then the plan.txt lines.
 
 const fs = require('fs');
 const path = require('path');
@@ -88,5 +89,14 @@ const readAnswer = (name) => {
   const line = ['1', iso(new Date()), v(level.level), v(level.change)]
     .concat(stats.concat(wellness).map((r) => r.stat + ':' + v(r.score) + ':' + v(r.prior)))
     .join('|');
-  console.log(JSON.stringify({line, stats, wellness, level, skipped}, null, 2));
+  // The training plan (plan.txt, next to this folder) rides along under the scores,
+  // so the watch can show today's workout and the next race countdown on its own.
+  let plan = '';
+  try {
+    plan = require('fs').readFileSync(require('path').join(__dirname, '..', 'plan.txt'), 'utf8').trim();
+  } catch (e) {
+    skipped.push('plan: ' + String(e.message || e).slice(0, 160));
+  }
+  const out = plan ? line + '\n' + plan : line;
+  console.log(JSON.stringify({line: out, scores: line, stats, wellness, level, skipped}, null, 2));
 })().catch((e) => { console.error(e); process.exit(1); });

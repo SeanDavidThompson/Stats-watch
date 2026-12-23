@@ -1,0 +1,4 @@
+W|2026-12-21|Lift,Run + Lift,Lift,Run,Lift,Lift,Run + Climb,Lift,Run + Lift,Lift,Run,Lift,Lift,Run + Climb,Lift,Run + Lift,Lift,Run,Lift,Ride,Run + Climb,Lift,Run + Lift,Lift,Run,Rest,Frost Eagle 5mi,Run,Lift,Run + Lift,Lift,Run,Lift,Ride,Run + Climb,Lift,Run + Lift,Lift,Run,Rest,Interlaken 10k,Run,Lift,Run + Lift,Lift,Run,Lift,Ride,Run + Climb,Lift,Run + Lift,Lift,Run,Lift,Rest,Run,Lift,Run + Lift,Lift,Run,Rest,Lord Hill 10mi,Rest
+R|2027-01-16|Frost Eagle 5mi
+R|2027-01-30|Interlaken 10k
+R|2027-02-20|Lord Hill 10mi
