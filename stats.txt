@@ -1,4 +1,4 @@
-1|2026-12-22|47|-15|STR:11:64|AGI:48:57|ACRO:0:9|CON:79:76|WILL:40:50|WIS:80:-|DEF:69:-|INT:-:-
+1|2026-12-23|41|-13|STR:11:64|AGI:48:57|ACRO:0:9|CON:79:68|WILL:40:45|WIS:80:-|DEF:69:-|INT:0:-
 W|2026-12-21|Lift,Run + Lift,Lift,Run,Lift,Lift,Run + Climb,Lift,Run + Lift,Lift,Run,Lift,Lift,Run + Climb,Lift,Run + Lift,Lift,Run,Lift,Ride,Run + Climb,Lift,Run + Lift,Lift,Run,Rest,Frost Eagle 5mi,Run,Lift,Run + Lift,Lift,Run,Lift,Ride,Run + Climb,Lift,Run + Lift,Lift,Run,Rest,Interlaken 10k,Run,Lift,Run + Lift,Lift,Run,Lift,Ride,Run + Climb,Lift,Run + Lift,Lift,Run,Lift,Rest,Run,Lift,Run + Lift,Lift,Run,Rest,Lord Hill 10mi,Rest
 R|2027-01-16|Frost Eagle 5mi
 R|2027-01-30|Interlaken 10k
