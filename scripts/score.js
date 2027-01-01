@@ -17,7 +17,7 @@
 // --today    pretend today is this date (for testing)
 //
 // Prints JSON {line, scores, stats, wellness, level, skipped} to stdout. line is the whole
-// stats.txt: the scores line, then the plan.txt lines.
+// stats.txt: the scores line, the calorie targets line, then the plan.txt lines.
 
 const fs = require('fs');
 const path = require('path');
@@ -97,6 +97,12 @@ const readAnswer = (name) => {
   } catch (e) {
     skipped.push('plan: ' + String(e.message || e).slice(0, 160));
   }
-  const out = plan ? line + '\n' + plan : line;
+  // The day's calorie targets (training day | rest day), so the watch can show the
+  // goal for whatever the plan has scheduled today.
+  const tg = (rows.targets || [])[0];
+  const kline = tg && tg.kcal != null
+    ? 'K|' + Math.round(tg.kcal) + '|' + Math.round(tg.rest_kcal != null ? tg.rest_kcal : tg.kcal)
+    : null;
+  const out = [line, kline, plan].filter(Boolean).join('\n');
   console.log(JSON.stringify({line: out, scores: line, stats, wellness, level, skipped}, null, 2));
 })().catch((e) => { console.error(e); process.exit(1); });
